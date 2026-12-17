@@ -1,0 +1,848 @@
+
+/* =====================================================
+   Project 4 - CSUN Campus Map Challenge
+   Author: Saeed Sekandari
+
+   Professional and Responsive Website Design
+   ===================================================== */
+
+
+/* =====================================================
+   1. GLOBAL STYLES AND COLOR PALETTE
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --csun-red: #c8102e;
+    --dark-red: #980c23;
+    --dark: #20242c;
+    --muted: #68717e;
+    --green: #198754;
+    --red: #dc3545;
+    --white: #ffffff;
+    --background: #f4f5f7;
+    --border: #e1e4e8;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+
+    background: var(--background);
+    color: var(--dark);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* Keep final results hidden until the game finishes */
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================================
+   2. PROFESSIONAL CSUN HEADER
+   ===================================================== */
+
+header {
+    background: linear-gradient(
+        110deg,
+        #990c25,
+        #c8102e
+    );
+
+    color: white;
+    padding: 16px 3%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.brand-logo {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.4);
+    padding-right: 18px;
+}
+
+.brand-text h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
+
+.brand-text p {
+    font-size: 11px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.project-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    padding: 8px 14px;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+}
+
+
+/* =====================================================
+   3. MAIN DASHBOARD LAYOUT
+
+   Questions and results appear on the left.
+   The Google Map appears on the right.
+
+   The map stretches across both the question
+   and results rows to eliminate empty space.
+   ===================================================== */
+
+main {
+    width: 96%;
+    max-width: 1800px;
+    margin: 16px auto;
+
+    display: grid;
+
+    grid-template-columns: 310px minmax(0, 1fr);
+
+    grid-template-areas:
+        "stats stats"
+        "progress progress"
+        "questions map"
+        "results map"
+        "controls legend";
+
+    grid-template-rows: auto auto auto 1fr auto;
+
+    gap: 12px;
+    align-items: start;
+}
+
+
+/* =====================================================
+   4. LIVE GAME STATISTICS
+   ===================================================== */
+
+.statistics {
+    grid-area: stats;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.stat-box {
+    position: relative;
+
+    background: white;
+    padding: 12px 20px;
+
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--csun-red);
+    border-radius: 10px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+}
+
+.stat-box h3 {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.stat-box span {
+    display: block;
+
+    font-size: 28px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+
+    margin-top: 3px;
+}
+
+
+/* =====================================================
+   5. GAME PROGRESS BAR
+
+   JavaScript increases the width of the progress
+   bar after each completed question.
+   ===================================================== */
+
+.progress-container {
+    grid-area: progress;
+
+    height: 7px;
+
+    background: #dfe2e6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #980c23,
+        #e32949
+    );
+
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+
+/* =====================================================
+   6. QUESTION PANEL
+
+   PRESENTATION TOPIC #11:
+   GAME FLOW AND STATE
+
+   This panel displays the instructions,
+   current question, feedback, and answer history.
+
+   JavaScript updates the content as the player
+   progresses through the five campus locations.
+   ===================================================== */
+
+#question-section {
+    grid-area: questions;
+
+    min-width: 0;
+
+    background: white;
+    padding: 18px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* Game instructions above the current question */
+
+.quiz-introduction {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-label {
+    display: block;
+
+    color: var(--csun-red);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.4px;
+
+    margin-bottom: 8px;
+}
+
+.quiz-introduction h2 {
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+
+    margin-bottom: 8px;
+}
+
+.quiz-introduction p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+
+/* Active question */
+
+.active-question {
+    padding: 15px 0 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+#question {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    margin-bottom: 8px;
+}
+
+#feedback {
+    min-height: 20px;
+
+    font-size: 13px;
+    font-weight: 650;
+}
+
+
+/* Correct and incorrect feedback colors */
+
+.correct {
+    color: var(--green);
+}
+
+.incorrect {
+    color: var(--red);
+}
+
+
+/* =====================================================
+   7. PREVIOUS QUESTIONS AND ANSWER HISTORY
+
+   Previous answers remain visible during the game,
+   as demonstrated in the professor's example.
+   ===================================================== */
+
+.history-section {
+    padding-top: 14px;
+}
+
+.history-section h3 {
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-bottom: 9px;
+}
+
+/* Display a message before the first answer */
+
+#answer-history:empty::before {
+    content: "Your completed answers will appear here.";
+
+    display: block;
+
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.answer-item {
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.4;
+
+    padding: 8px 10px;
+    margin-bottom: 6px;
+
+    border-radius: 6px;
+
+    overflow-wrap: anywhere;
+
+    animation: fadeIn 0.3s ease;
+}
+
+/* Green background for correct answers */
+
+.answer-item.correct {
+    background: #eaf7ef;
+    border-left: 4px solid var(--green);
+}
+
+/* Red background for incorrect answers */
+
+.answer-item.incorrect {
+    background: #fff0f1;
+    border-left: 4px solid var(--red);
+}
+
+.answer-item:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =====================================================
+   8. GOOGLE MAP CONTAINER
+
+   The map stretches vertically to fill the entire
+   available grid area beside the questions and results.
+
+   This prevents unnecessary empty space below the map.
+
+   Map interactions and geographical boundaries
+   are controlled in script.js.
+   ===================================================== */
+
+#map {
+    grid-area: map;
+
+    width: 100%;
+    min-width: 0;
+
+    /* Fill the available vertical space */
+    height: auto;
+    min-height: max(650px, calc(100vh - 260px));
+    align-self: stretch;
+
+    background: #e9ecef;
+
+    border: 2px solid #d0d5db;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
+}
+
+
+/* =====================================================
+   9. MAP LEGEND
+
+   PRESENTATION TOPIC #10:
+   DRAWING GREEN AND RED OVERLAYS
+
+   These styles display the meaning of the colors.
+
+   Green = Correct answer.
+   Red   = Incorrect answer.
+
+   The actual geographical rectangles are created
+   in script.js using google.maps.Rectangle().
+
+   JavaScript controls strokeColor, strokeWeight,
+   fillColor, fillOpacity, and building boundaries.
+   ===================================================== */
+
+.legend {
+    grid-area: legend;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 30px;
+    padding: 10px 15px;
+
+    min-height: 44px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    box-shadow: var(--shadow);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.green-box,
+.red-box {
+    display: inline-block;
+
+    width: 19px;
+    height: 19px;
+
+    border-radius: 4px;
+}
+
+.green-box {
+    background: rgba(25, 135, 84, 0.25);
+    border: 2px solid var(--green);
+}
+
+.red-box {
+    background: rgba(220, 53, 69, 0.25);
+    border: 2px solid var(--red);
+}
+
+
+/* =====================================================
+   10. FINAL GAME RESULTS
+
+   PRESENTATION TOPIC #11:
+   GAME COMPLETION
+
+   JavaScript reveals this section after all
+   five questions have been answered.
+
+   It displays the total score, percentage,
+   completion time, and best perfect-game time.
+   ===================================================== */
+
+#results {
+    grid-area: results;
+
+    background: white;
+
+    padding: 15px 16px;
+
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--csun-red);
+    border-radius: 12px;
+
+    text-align: center;
+
+    box-shadow: var(--shadow);
+
+    animation: fadeIn 0.4s ease;
+}
+
+#results h2 {
+    color: var(--csun-red);
+
+    font-size: 19px;
+    font-weight: 750;
+
+    margin-bottom: 8px;
+}
+
+#results p {
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+#results #final-score {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+
+    margin: 8px 0;
+}
+
+#final-percentage {
+    color: var(--csun-red);
+    font-weight: 750;
+}
+
+#final-time,
+#best-time {
+    color: var(--dark);
+    font-variant-numeric: tabular-nums;
+}
+
+#result-message {
+    font-style: italic;
+    color: var(--muted);
+
+    padding-top: 7px;
+}
+
+
+/* =====================================================
+   11. RESTART GAME BUTTON
+   ===================================================== */
+
+.game-controls {
+    grid-area: controls;
+
+    text-align: center;
+}
+
+#restart-button {
+    width: 100%;
+    min-height: 44px;
+
+    background: linear-gradient(
+        110deg,
+        #a70e28,
+        #c8102e
+    );
+
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px 18px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(200, 16, 46, 0.18);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#restart-button:hover:not(:disabled) {
+    background: var(--dark-red);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(200, 16, 46, 0.25);
+}
+
+#restart-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+#restart-button:disabled {
+    background: #a8adb4;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+/* Accessibility for keyboard navigation */
+
+#restart-button:focus-visible {
+    outline: 3px solid var(--dark);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   12. EXTRA FUNCTIONALITY: ANIMATED FEEDBACK
+   ===================================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   13. PROFESSIONAL WEBSITE FOOTER
+   ===================================================== */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    background: white;
+    color: var(--muted);
+
+    border-top: 1px solid var(--border);
+
+    padding: 10px 3%;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+
+/* =====================================================
+   14. RESPONSIVE DESIGN: LAPTOP SCREENS
+   ===================================================== */
+
+@media (max-width: 1200px) {
+
+    main {
+        width: 97%;
+        grid-template-columns: 275px minmax(0, 1fr);
+
+        gap: 10px;
+    }
+
+    #question-section {
+        padding: 14px;
+    }
+
+    .quiz-introduction h2 {
+        font-size: 19px;
+    }
+
+    #question {
+        font-size: 17px;
+    }
+
+    .stat-box {
+        padding: 10px 15px;
+    }
+
+    .stat-box span {
+        font-size: 25px;
+    }
+
+    #results #final-score {
+        font-size: 21px;
+    }
+}
+
+
+/* =====================================================
+   15. RESPONSIVE DESIGN: TABLET SCREENS
+
+   On smaller screens, the question panel and
+   Google Map are displayed vertically.
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    main {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "stats"
+            "progress"
+            "questions"
+            "map"
+            "legend"
+            "results"
+            "controls";
+
+        grid-template-rows: auto;
+    }
+
+    #map {
+        height: 650px;
+        min-height: 0;
+    }
+
+    .project-label {
+        display: none;
+    }
+
+    .game-controls button {
+        max-width: 350px;
+    }
+
+    #results {
+        padding: 20px;
+    }
+}
+
+
+/* =====================================================
+   16. RESPONSIVE DESIGN: MOBILE PHONES
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 12px;
+    }
+
+    .header-brand {
+        gap: 10px;
+    }
+
+    .brand-logo {
+        font-size: 22px;
+        padding-right: 10px;
+    }
+
+    .brand-text h1 {
+        font-size: 18px;
+    }
+
+    .brand-text p {
+        font-size: 8px;
+        letter-spacing: 0.6px;
+    }
+
+    main {
+        width: 95%;
+        margin: 10px auto;
+    }
+
+    .statistics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .stat-box {
+        padding: 10px 12px;
+    }
+
+    .stat-box h3 {
+        font-size: 10px;
+    }
+
+    .stat-box span {
+        font-size: 23px;
+    }
+
+    #question-section {
+        padding: 14px;
+    }
+
+    .quiz-introduction h2 {
+        font-size: 19px;
+    }
+
+    #map {
+        height: 500px;
+        min-height: 0;
+    }
+
+    .legend {
+        gap: 15px;
+    }
+
+    .legend-item {
+        font-size: 11px;
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center;
+        gap: 5px;
+    }
+}
+
+
+/* =====================================================
+   17. ACCESSIBILITY
+
+   Disable animations for users who prefer
+   reduced motion in their system settings.
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

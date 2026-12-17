@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project 4 - CSUN Campus Map Challenge</title>
+
+    <!-- Connect the external CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Connect the external JavaScript file -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Professional CSUN website header -->
+    <header>
+        <div class="header-brand">
+
+            <div class="brand-logo">CSUN</div>
+
+            <div class="brand-text">
+                <h1>Campus Map Challenge</h1>
+                <p>California State University, Northridge</p>
+            </div>
+
+        </div>
+
+        <span class="project-label">PROJECT 04</span>
+    </header>
+
+    <main>
+
+        <!-- Live game statistics -->
+        <!-- JavaScript updates these values during the game -->
+        <section class="statistics">
+
+            <div class="stat-box">
+                <h3>Question</h3>
+                <span id="question-number">1 / 5</span>
+            </div>
+
+            <div class="stat-box">
+                <h3>Score</h3>
+                <span id="score">0 / 5</span>
+            </div>
+
+            <div class="stat-box">
+                <h3>Elapsed Time</h3>
+                <span id="timer">00:00</span>
+            </div>
+
+            <div class="stat-box">
+                <h3>High Score</h3>
+                <span id="high-score">0 / 5</span>
+            </div>
+
+        </section>
+
+        <!-- Game progress bar -->
+        <!-- JavaScript increases the width after each answer -->
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+
+
+        <!-- =========================================
+             PRESENTATION TOPIC #11:
+             GAME FLOW AND STATE
+
+             This section displays the game instructions,
+             current question, answer feedback, and history.
+
+             JavaScript updates these elements as the
+             player advances through all five locations.
+             ========================================= -->
+
+        <section id="question-section">
+
+            <!-- Game instructions above the current question -->
+            <div class="quiz-introduction">
+
+                <span class="section-label">
+                    CAMPUS KNOWLEDGE QUIZ
+                </span>
+
+                <h2>Test your knowledge of the CSUN campus!</h2>
+
+                <p>Double-click the correct location on the map.</p>
+
+            </div>
+
+            <!-- Current question and answer feedback -->
+            <div class="active-question">
+
+                <span class="section-label">
+                    CURRENT QUESTION
+                </span>
+
+                <!-- JavaScript displays the active location -->
+                <h2 id="question">Loading campus map...</h2>
+
+                <!-- Displays correct or incorrect feedback -->
+                <p id="feedback" role="status"></p>
+
+            </div>
+
+            <!-- Previous questions and answers remain visible -->
+            <div class="history-section">
+
+                <h3>Answer History</h3>
+
+                <div id="answer-history"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Google Maps container -->
+        <!-- The initMap() function creates the actual CSUN map -->
+        <div id="map" aria-label="Interactive CSUN campus map"></div>
+
+
+        <!-- =========================================
+             PRESENTATION TOPIC #10:
+             DRAWING GREEN AND RED OVERLAYS
+
+             This legend explains the rectangle colors.
+
+             Green represents a correct answer.
+             Red represents an incorrect answer.
+
+             The actual geographical rectangles are
+             created in script.js using the Google Maps
+             Rectangle class, stroke and fill properties.
+             ========================================= -->
+
+        <section class="legend" aria-label="Map legend">
+
+            <div class="legend-item">
+                <span class="green-box"></span>
+                Correct Answer
+            </div>
+
+            <div class="legend-item">
+                <span class="red-box"></span>
+                Incorrect Answer
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             PRESENTATION TOPIC #11:
+             GAME COMPLETION
+
+             This section remains hidden during the game.
+
+             After five questions, finishGame() reveals
+             the final score, percentage, completion time,
+             and best perfect-game time.
+             ========================================= -->
+
+        <section id="results" hidden>
+
+            <h2>Game Completed!</h2>
+
+            <p id="final-score"></p>
+
+            <p id="final-percentage"></p>
+
+            <p id="final-time"></p>
+
+            <p id="best-time"></p>
+
+            <p id="result-message"></p>
+
+        </section>
+
+
+        <!-- Restart button -->
+        <!-- Resets questions, score, timer, and overlays
+             without deleting saved high scores -->
+        <div class="game-controls">
+
+            <button id="restart-button" type="button" disabled>
+                Restart Game
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- Professional website footer -->
+    <footer>
+        <p>Project 4 | Google Maps JavaScript API</p>
+        <p>Developed by Saeed Sekandari</p>
+    </footer>
+
+
+    <!-- Load Google Maps JavaScript API -->
+    <!-- The callback automatically executes initMap()
+         after the Google Maps API finishes loading. -->
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAJN83mR9Le_itojz4rf96xrkEL85ZZiL8&callback=initMap&loading=async"
+        defer>
+    </script>
+
+</body>
+
+</html>
